@@ -69,3 +69,9 @@ short or clever code. On conflict: fewest concepts first, then fewest lines.
     - This covers algorithms, parsers, serializers, HTTP clients, crypto,
       date handling, validation: everything where a wrong implementation is
       worse than a dependency.
+
+12. A file reads from the top. Modules and imports first, then constants,
+    then types, each with its impl blocks, then functions: the public ones
+    first, and each helper below every function that calls it. Tests last.
+    clippy checks the order of the kinds, flow-cli item-order the order of
+    the functions.

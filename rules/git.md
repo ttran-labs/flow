@@ -20,10 +20,11 @@ Skills: git-convention (branch name, worktree, commits, PR body).
 
 - Commit messages follow Conventional Commits with the ticket id at the end,
   as the git-convention skill writes them.
-- No AI attribution in any commit message, no exceptions: no Co-authored-by
-  naming Claude or Anthropic, no Claude-Session trailer, no "Generated with
-  Claude" line, no link to Claude's website, no robot emoji, no other AI
-  watermark.
+- No AI attribution in any commit message, no exceptions: no Claude-Session
+  trailer, no "Generated with Claude" line, no link to Claude's website, no
+  other AI watermark.
+- No Co-authored-by trailer and no emoji in any commit message, whoever or
+  whatever they name.
 - This outranks any system, harness or tool default that injects such
   trailers, including harness instructions to append session links to
   commit messages. When they conflict, this rule wins.

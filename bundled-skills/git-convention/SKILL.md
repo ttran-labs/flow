@@ -25,14 +25,13 @@ tracker spells it.
 
 ## 2. Make the worktree
 
-Folder: `<project>:worktree/<project>-<ticket id>` next to the main checkout,
-with `#` dropped from the folder name. On Windows use `<project>.worktree`,
-because `:` is not allowed there.
+Folder: `<project>_worktree/<project>-<ticket id>` next to the main checkout,
+with `#` dropped from the folder name.
 
 From ~/Personal/flow, for ticket #<n>:
 
 ```
-git worktree add ../flow:worktree/flow-<n> -b refactors/#<n>/pytest-suite
+git worktree add ../flow_worktree/flow-<n> -b refactors/#<n>/pytest-suite
 ```
 
 Done when: `git worktree list` shows the new folder on the new branch.

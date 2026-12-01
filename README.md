@@ -74,6 +74,11 @@ mise's `[bootstrap] dotfile_groups`, list `flow-rules`, `flow-skills` and
 `flow-tools` there too, or the next sync removes flow's rules and skills from
 `~/.claude` and its tool folders from `~/.config/mise/conf.d`.
 
+After that, a new flow version syncs itself: the first session that starts,
+resumes or clears on it points mise at it, copies its files, moves its tools
+and tells you once. Run `/flow:sync` by hand only to check your Claude Code
+settings, or to see why a sync failed.
+
 The plugin carries flow-cli, the one binary that holds flow's scripts, in its
 `bin/` folder, built for Apple Silicon macOS and x86_64 Linux; flow's mise
 config puts this machine's on PATH for flow's tasks, so nothing installs it.
@@ -97,8 +102,15 @@ output goes to a folder flow keeps outside the repo. Two size hints print
 and never block: a function over 40 lines, or over a cognitive complexity
 of 15. A function with 5 parameters or more blocks, and so do four things
 clippy leaves off by default: a `dbg!` or a `todo!` left in, an `unsafe`
-block with no SAFETY comment, and a lint silenced with no reason given. A
-project that tracks a clippy.toml of its own keeps its own numbers.
+block with no SAFETY comment, and a lint silenced with no reason given. So
+does a file whose items are out of kind order, clippy's
+`arbitrary_source_item_ordering`: modules and imports, then constants, then
+types with their impl blocks, then functions. And `flow-cli item-order`
+refuses a staged `.rs` file whose functions do not read from the top: the
+public ones first, each function below every function that calls it. It
+names each function to move. A project that tracks a clippy.toml of its own
+keeps its own clippy settings: its own numbers, and no kind-order lint from
+flow. It turns that lint on in its own config if it wants it.
 
 A JS or TS repo is also linted and format-checked by Biome at its defaults:
 the recommended rules, and the formatter with spaces. A project with its own

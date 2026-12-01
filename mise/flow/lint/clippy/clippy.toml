@@ -3,3 +3,6 @@
 too-many-lines-threshold = 40
 cognitive-complexity-threshold = 15
 too-many-arguments-threshold = 4
+# The item order lint checks a file's items by kind only. Left at its own
+# scope it also wants struct fields and enum variants in alphabetical order.
+source-item-ordering = ["module"]

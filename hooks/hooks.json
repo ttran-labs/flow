@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "command -v mise >/dev/null 2>&1 && [ -f ~/.config/mise/conf.d/flow/tasks/flow/session-start ] || { echo '{\"systemMessage\": \"Tell the owner: flow did not set up this project, because mise or its flow tasks are missing. Run /flow:sync.\"}'; exit 0; }; mise -C ~ run flow:session-start || echo '{\"systemMessage\": \"Tell the owner: flow could not set up this project: mise -C ~ run flow:session-start failed. To see why, run FLOW_PROJECT_DIR=$PWD mise -C ~ run flow:setup in it.\"}'",
+            "command": "[ -z \"$CLAUDE_PLUGIN_ROOT\" ] || [ \"$(readlink ~/.config/mise/conf.d/flow)\" = \"$CLAUDE_PLUGIN_ROOT/mise/flow\" ] || { mkdir -p ~/.config/mise/conf.d && ln -sfn \"$CLAUDE_PLUGIN_ROOT/mise/flow\" ~/.config/mise/conf.d/flow; }; command -v mise >/dev/null 2>&1 && [ -f ~/.config/mise/conf.d/flow/tasks/flow/session-start ] || { echo '{\"systemMessage\": \"Tell the owner: flow did not set up this project, because mise or its flow tasks are missing. Run /flow:sync.\"}'; exit 0; }; export FLOW_HOOK_FOLDER=\"$PWD\"; mise -C ~ run flow:session-start || echo '{\"systemMessage\": \"Tell the owner: flow could not set up this project: mise -C ~ run flow:session-start failed. To see why, run FLOW_PROJECT_DIR=$PWD mise -C ~ run flow:setup in it.\"}'",
             "async": true
           }
         ]

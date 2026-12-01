@@ -18,6 +18,9 @@ pre-commit:
     - name: flow rustfmt (rust)
       glob: "*.rs"
       run: "{sandbox} flow:lint:rustfmt"
+    - name: flow item order (rust)
+      glob: "*.rs"
+      run: "{sandbox} flow:lint:item-order {staged_files}"
     - name: flow shared rules (rust)
       glob: "*.rs"
       run: MISE_ENV=flow-lint {sandbox} flow:lint:ast-grep {staged_files}
