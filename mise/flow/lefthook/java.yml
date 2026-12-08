@@ -1,26 +1,20 @@
-# flow's Java checks. mise run flow:setup-hooks extends this file, by its
-# absolute path, from each repo with a Java build file at its root.
-# Each job is one line on the {sandbox} template: flow:sandbox runs the
-# check's task so that it reads the repo and cannot change a file of it.
-# MISE_ENV names the tool set a check needs, as `mise -E` does. The job names
-# carry the language: a repo of two languages extends two of these files, and
-# lefthook merges jobs of one name. The template is the same line in each file.
-templates:
-  sandbox: FLOW_PROJECT_DIR="$PWD" mise -C ~ run flow:sandbox --
-
+# flow's Java checks. setup-hooks copies this file into the repo's shared git
+# folder and lists the copy in the shared config's extends. Each job is one
+# mise run of its check task; the task extends the flow:check template, which
+# runs the sandbox step first and the cleanup after.
 pre-commit:
   jobs:
     - name: flow pmd (java)
       glob: "*.java"
-      run: MISE_ENV=flow-java {sandbox} flow:lint:pmd {staged_files}
+      run: MISE_ENV=flow-java FLOW_PROJECT_DIR="$PWD" "$FLOW_MISE_FOLDER/mise" -C ~ run flow:lint:pmd {staged_files}
     - name: flow google style (java)
       glob: "*.java"
-      run: MISE_ENV=flow-java {sandbox} flow:lint:checkstyle {staged_files}
+      run: MISE_ENV=flow-java FLOW_PROJECT_DIR="$PWD" "$FLOW_MISE_FOLDER/mise" -C ~ run flow:lint:checkstyle {staged_files}
     - name: flow shared rules (java)
       glob: "*.java"
-      run: MISE_ENV=flow-lint {sandbox} flow:lint:ast-grep {staged_files}
+      run: MISE_ENV=flow-lint FLOW_PROJECT_DIR="$PWD" "$FLOW_MISE_FOLDER/mise" -C ~ run flow:lint:ast-grep {staged_files}
 
 pre-push:
   jobs:
     - name: flow spring rules (java)
-      run: MISE_ENV=flow-java FLOW_PROJECT_DIR="$PWD" mise -C ~ run flow:java:spring-rules
+      run: MISE_ENV=flow-java FLOW_PROJECT_DIR="$PWD" "$FLOW_MISE_FOLDER/mise" -C ~ run flow:java:spring-rules
