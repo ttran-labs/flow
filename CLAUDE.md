@@ -12,7 +12,7 @@ from there and is never restated here.
 flowchart TD
     %% Routing only. Rationale, thresholds, and authority live in prose.
     Entry{"requirements clear?"}
-    Entry -- "no" --> Grill["grill-me: attack the plan until it is sharp"]
+    Entry -- "no" --> Grill["grill-with-docs: attack the plan until it is sharp, glossary and ADRs written as answers land"]
     Entry -- "yes" --> Scope{"work scope?"}
 
     Grill -- "user still not confident" --> Quest["to-questionnaire: open questions become a questionnaire"]
@@ -21,9 +21,10 @@ flowchart TD
     Research -- "not cleared" --> Grill
     Grill -- "user clear" --> Scope
 
-    Scope -- "architecture (any design question, however small)" --> Proto["prototype: throwaway build answers the design question"]
-    Proto --> Design["codebase-design + domain-modeling: deep modules named in the domain's own terms, plus the language best-practice skill"]
-    Design --> Spec["to-spec: synthesize the spec"]
+    Scope -- "architecture (any design question, however small)" --> Design["design note the owner reviews: the parts, who calls whom, the types named in the domain's terms, as diagrams; codebase-design + domain-modeling + the language best-practice skill"]
+    Scope -- "architecture, owner asks for a prototype" --> Proto["prototype: throwaway build answers the design question"]
+    Proto --> Design
+    Design -- "owner says design settled" --> Spec["to-spec: synthesize the spec"]
     Spec --> Tickets["to-tickets: tracer-bullet tickets with blocking edges"]
 
     Scope -- "bug" --> Debug["diagnosing-bugs: confirm the hypothesis before any fix"]

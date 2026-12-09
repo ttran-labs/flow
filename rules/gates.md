@@ -10,9 +10,10 @@ with it, clean-code wins.
 
 - No implementation work starts until /to-tickets has created its tickets,
   however small the task.
-- Tickets come out of the chain before them: grill-me for clarity, then the
-  design skills (codebase-design, domain-modeling, the language
-  best-practice skill), then to-spec. Never a shortcut around it.
+- Tickets come out of the chain before them: grill-with-docs for clarity, then the
+  design note the owner approves (codebase-design, domain-modeling, the
+  language best-practice skill), then to-spec. A prototype runs only when the
+  owner asks for one. Never a shortcut around it.
 - /implement fires only on an existing ticket, and the ticket's gate sets
   the checks before its PR.
 
